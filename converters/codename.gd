@@ -26,15 +26,25 @@ static func convert_chart(args: Array[String]) -> void:
 	var first_tc: RubiconTimeChange = RubiconTimeChange.new()
 	first_tc.bpm = meta_parse["bpm"]
 	first_tc.measure = 0
-	first_tc.time_signature_numerator = meta_parse["beatsPerMeasure"]
-	first_tc.time_signature_denominator = meta_parse["stepsPerBeat"]
+	first_tc.time_signature_numerator = meta_parse["beatsPerMeasure"] if meta_parse.has("beatsPerMeasure") else 4.0
+	first_tc.time_signature_denominator = meta_parse["stepsPerBeat"] if meta_parse.has("stepsPerBeat") else 4.0
 	
 	metadata.time_changes.append(first_tc)
 	
 	var time_change_events: Dictionary[float, Dictionary]
 	var unknown_events: Array[String]
 	for event: Dictionary in chart_parse["events"]:
-		var event_name: String = event["name"]
+		var event_name: String
+		
+		if event.has("name"):
+			event_name = event["name"]
+		elif event.has("type"):
+			# old codename chart versions i think? only difference i could find is event names being an index
+			# i also cant find any other example more than type 1 = camera movement 🥹
+			match event["type"]:
+				1.0:
+					event_name = "Camera Movement"
+		
 		match event_name:
 			"BPM Change":
 				var new_time_change: Dictionary
