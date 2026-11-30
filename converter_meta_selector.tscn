@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bs3gxk02cnlr4"]
 
-[ext_resource type="Script" uid="uid://744378ux44fx" path="res://addons/rubichart_converter/converter_meta_selector.gd" id="1_c4w0t"]
+[ext_resource type="Script" uid="uid://bkw7qq1sy5w4m" path="res://addons/rubichart_converter/converter_meta_selector.gd" id="1_c4w0t"]
 
 [sub_resource type="DPITexture" id="DPITexture_c4w0t"]
 _source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\"><path fill=\"#e0e0e0\" d=\"M2 2a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-4a1 1 0 0 1-1-1V3a1 1 0 0 0-1-1z\"/></svg>
@@ -17,7 +17,7 @@ anisotropic_filtering_level = 0
 oversampling_override = 1.0
 title = "Select metadata file"
 initial_position = 2
-size = Vector2i(300, 150)
+size = Vector2i(300, 111)
 content_scale_size = Vector2i(300, 150)
 content_scale_aspect = 1
 script = ExtResource("1_c4w0t")
@@ -41,6 +41,8 @@ layout_mode = 1
 anchors_preset = -1
 anchor_right = 0.99
 anchor_bottom = 0.74
+offset_left = 5.0
+offset_right = -3.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/margin_left = 5
@@ -67,16 +69,6 @@ size_flags_horizontal = 3
 [node name="Button" type="Button" parent="Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=97825376]
 layout_mode = 2
 icon = SubResource("DPITexture_c4w0t")
-
-[node name="Label2" type="Label" parent="Panel/MarginContainer/VBoxContainer" unique_id=530751150]
-modulate = Color(1, 1, 1, 0.28627452)
-layout_mode = 2
-size_flags_vertical = 10
-theme_override_font_sizes/font_size = 10
-text = "* Creating a Meta file is recommended for first time imports
-or if the chart was heavily modified"
-horizontal_alignment = 1
-vertical_alignment = 2
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Panel" unique_id=1866239159]
 layout_mode = 1

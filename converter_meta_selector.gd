@@ -8,6 +8,7 @@ extends Window
 @export var file_dialog: FileDialog
 
 var _chart_type: String
+var _chart_base_path: String
 
 signal accepted(file: String, skipped: bool)
 
@@ -16,6 +17,13 @@ func _enter_tree() -> void:
 	folder_button.icon = null
 	if Engine.is_editor_hint():
 		folder_button.icon = EditorInterface.get_editor_theme().get_icon(&"Folder",&"EditorIcons")
+	
+	if !_chart_base_path.is_empty():
+		file_dialog.current_dir = _chart_base_path
+		var meta_file: String = "%s/meta.json" % [_chart_base_path]
+		if FileAccess.file_exists(meta_file):
+			file_dialog.current_path = meta_file
+	
 	show()
 
 func path_updated(new_path: String) -> void:

@@ -58,6 +58,7 @@ func _make_chart(args: Array) -> void:
 		return
 	
 	var meta_selector: Window = MetaSelector.instantiate()
+	meta_selector._chart_base_path = args[0].get_base_dir()
 	meta_selector._chart_type = chart_type_string
 	EditorInterface.get_base_control().add_child(meta_selector)
 	meta_selector.connect(&"accepted", func(meta_path: String, skipped: bool):
