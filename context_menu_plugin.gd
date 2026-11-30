@@ -57,9 +57,16 @@ func _make_chart(args: Array) -> void:
 		Converters[chart_type_string].convert_chart(_args)
 		return
 	
+	var chart_base_dir: String = args[0].get_base_dir()
 	var meta_selector: Window = MetaSelector.instantiate()
-	meta_selector._chart_base_path = args[0].get_base_dir()
+	meta_selector._chart_base_path = chart_base_dir
 	meta_selector._chart_type = chart_type_string
+	
+	var predict_meta_file: String = "%s/meta.json" % [chart_base_dir]
+	if FileAccess.file_exists(predict_meta_file):
+		meta_selector.file_path.text = predict_meta_file
+		meta_selector.accept_button.disabled = false
+	
 	EditorInterface.get_base_control().add_child(meta_selector)
 	meta_selector.connect(&"accepted", func(meta_path: String, skipped: bool):
 		if !skipped and !meta_path.is_empty():
