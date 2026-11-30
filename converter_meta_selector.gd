@@ -23,6 +23,7 @@ func _enter_tree() -> void:
 		var meta_file: String = "%s/meta.json" % [_chart_base_path]
 		if FileAccess.file_exists(meta_file):
 			file_dialog.current_path = meta_file
+			file_dialog.get_ok_button().disabled = false
 	
 	show()
 
