@@ -124,7 +124,7 @@ func _convert_camera_changes(animation: Animation, setter_path: NodePath) -> voi
 	match _chart_type:
 		ChartType.CODENAME:
 			for event: Dictionary in _chart_parse.events:
-				if (event.has("name") and event.name.to_lower() == "Camera Movement") or (event.has("type") and event.type == 1):
+				if (event.has("name") and event.name.to_lower() == "camera movement") or (event.has("type") and event.type == 1):
 					
 					# temporarily hardcode to Opponent and Player.
 					var key_value: StringName = &"Opponent" if event.params[0] == 0 else &"Player"
