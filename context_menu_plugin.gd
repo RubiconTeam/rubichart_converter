@@ -109,7 +109,6 @@ func _select_animation(setter_path: NodePath):
 		var anim_name: String = anim_select.option_button.get_item_text(anim_select.option_button.selected)
 		var animation: Animation = _anim_player.get_animation(anim_name)
 		_convert_camera_changes(animation, setter_path)
-		print("=???")
 		)
 
 func _convert_camera_changes(animation: Animation, setter_path: NodePath) -> void:
@@ -125,13 +124,12 @@ func _convert_camera_changes(animation: Animation, setter_path: NodePath) -> voi
 	match _chart_type:
 		ChartType.CODENAME:
 			for event: Dictionary in _chart_parse.events:
-				if (event.has("name") and event.name == "Camera Movement") or (event.has("type") and event.type == 1):
+				if (event.has("name") and event.name.to_lower() == "Camera Movement") or (event.has("type") and event.type == 1):
 					print(event)
 					
 					# temporarily hardcode to Opponent and Player.
 					var key_value: StringName = &"Opponent" if event.params[0] == 0 else &"Player"
 					animation.track_insert_key(track_idx, event.time / 1000, key_value)
-					print(animation.track_get_path(track_idx))
 
 func warn_no_selection() -> void:
 	var warning_window: AcceptDialog = AcceptDialog.new()
