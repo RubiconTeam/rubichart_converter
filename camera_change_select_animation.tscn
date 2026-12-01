@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://dwhno0yrr5mr8"]
+
+[sub_resource type="GDScript" id="GDScript_lrfuh"]
+script/source = "extends AcceptDialog
+
+@export var option_button: OptionButton
+"
+
+[node name="SelectAnimPlayerWarning" type="AcceptDialog" unique_id=478694516 node_paths=PackedStringArray("option_button")]
+oversampling_override = 1.0
+title = "Select Animation"
+initial_position = 2
+size = Vector2i(256, 115)
+visible = true
+unresizable = true
+ok_button_text = "Accept"
+script = SubResource("GDScript_lrfuh")
+option_button = NodePath("Control/HBoxContainer/OptionButton")
+
+[node name="Control" type="Control" parent="." unique_id=230165477]
+custom_minimum_size = Vector2(240, 48)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -49.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control" unique_id=1919961360]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -10.0
+offset_bottom = 10.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Control/HBoxContainer" unique_id=1204182873]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Animation:"
+
+[node name="OptionButton" type="OptionButton" parent="Control/HBoxContainer" unique_id=1303920144]
+layout_mode = 2
+size_flags_horizontal = 3

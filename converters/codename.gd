@@ -64,11 +64,12 @@ static func convert_chart(args: Array[String]) -> void:
 				time_change_events.set(event["time"], new_time_change)
 				
 			"Camera Movement":
+				# skip since you can import these with the second button when right clicking!
 				pass
 				
 			_:
 				if !unknown_events.has(event_name):
-					print("Unknown event '"+ event_name +"' skipped")
+					print('Unknown event "'+ event_name +'" skipped')
 					unknown_events.append(event_name)
 				continue
 	
