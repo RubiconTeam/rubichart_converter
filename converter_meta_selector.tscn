@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bs3gxk02cnlr4"]
 
-[ext_resource type="Script" uid="uid://bkw7qq1sy5w4m" path="res://addons/rubichart_converter/converter_meta_selector.gd" id="1_c4w0t"]
+[ext_resource type="Script" uid="uid://cybkflw1mkejw" path="res://addons/rubichart_converter/converter_meta_selector.gd" id="1_c4w0t"]
 
 [sub_resource type="DPITexture" id="DPITexture_c4w0t"]
 _source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\"><path fill=\"#e0e0e0\" d=\"M2 2a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-4a1 1 0 0 1-1-1V3a1 1 0 0 0-1-1z\"/></svg>
@@ -108,7 +108,6 @@ initial_position = 2
 size = Vector2i(720, 520)
 ok_button_text = "Select"
 dialog_hide_on_ok = true
-mode_overrides_title = false
 file_mode = 0
 display_mode = 1
 filters = PackedStringArray("*.json")

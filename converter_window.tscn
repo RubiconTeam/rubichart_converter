@@ -1,8 +1,8 @@
-[gd_scene load_steps=2 format=3 uid="uid://48bht5r24ve5"]
+[gd_scene format=3 uid="uid://48bht5r24ve5"]
 
-[ext_resource type="Script" uid="uid://bjhabsfklm1fk" path="res://addons/rubichart_converter/converter_window.gd" id="1_p1oy5"]
+[ext_resource type="Script" uid="uid://snsvkgtb80wg" path="res://addons/rubichart_converter/converter_window.gd" id="1_p1oy5"]
 
-[node name="ConverterWindow" type="Window" node_paths=PackedStringArray("reference_key_list", "reference_bool_value_container", "reference_bool_value_checkbox", "reference_string_value_container", "reference_string_value_edit", "reference_confirm_button")]
+[node name="ConverterWindow" type="Window" unique_id=1836566980 node_paths=PackedStringArray("reference_key_list", "reference_bool_value_container", "reference_bool_value_checkbox", "reference_string_value_container", "reference_string_value_edit", "reference_confirm_button")]
 oversampling_override = 1.0
 title = "RubiChart Converter"
 initial_position = 1
@@ -15,7 +15,7 @@ reference_string_value_container = NodePath("VBoxContainer/HSplitContainer/Value
 reference_string_value_edit = NodePath("VBoxContainer/HSplitContainer/ValueContainer/StringValue/LineEdit")
 reference_confirm_button = NodePath("VBoxContainer/Button")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="."]
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=777914310]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -24,50 +24,50 @@ grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="HSplitContainer" type="HSplitContainer" parent="VBoxContainer"]
+[node name="HSplitContainer" type="HSplitContainer" parent="VBoxContainer" unique_id=1808034776]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="KeyContainer" type="VBoxContainer" parent="VBoxContainer/HSplitContainer"]
+[node name="KeyContainer" type="VBoxContainer" parent="VBoxContainer/HSplitContainer" unique_id=266212485]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Label" type="Label" parent="VBoxContainer/HSplitContainer/KeyContainer"]
+[node name="Label" type="Label" parent="VBoxContainer/HSplitContainer/KeyContainer" unique_id=1020797768]
 layout_mode = 2
 text = "Key:"
 
-[node name="ItemList" type="ItemList" parent="VBoxContainer/HSplitContainer/KeyContainer"]
+[node name="ItemList" type="ItemList" parent="VBoxContainer/HSplitContainer/KeyContainer" unique_id=1548112500]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="ValueContainer" type="VBoxContainer" parent="VBoxContainer/HSplitContainer"]
+[node name="ValueContainer" type="VBoxContainer" parent="VBoxContainer/HSplitContainer" unique_id=438345675]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="StringValue" type="HBoxContainer" parent="VBoxContainer/HSplitContainer/ValueContainer"]
+[node name="StringValue" type="HBoxContainer" parent="VBoxContainer/HSplitContainer/ValueContainer" unique_id=251815387]
 layout_mode = 2
 alignment = 2
 
-[node name="Label" type="Label" parent="VBoxContainer/HSplitContainer/ValueContainer/StringValue"]
+[node name="Label" type="Label" parent="VBoxContainer/HSplitContainer/ValueContainer/StringValue" unique_id=397553779]
 layout_mode = 2
 text = "Value:"
 
-[node name="LineEdit" type="LineEdit" parent="VBoxContainer/HSplitContainer/ValueContainer/StringValue"]
+[node name="LineEdit" type="LineEdit" parent="VBoxContainer/HSplitContainer/ValueContainer/StringValue" unique_id=327655634]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="BoolValue" type="HBoxContainer" parent="VBoxContainer/HSplitContainer/ValueContainer"]
+[node name="BoolValue" type="HBoxContainer" parent="VBoxContainer/HSplitContainer/ValueContainer" unique_id=157679951]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="VBoxContainer/HSplitContainer/ValueContainer/BoolValue"]
+[node name="Label" type="Label" parent="VBoxContainer/HSplitContainer/ValueContainer/BoolValue" unique_id=1161954479]
 layout_mode = 2
 text = "Value:"
 
-[node name="CheckBox" type="CheckBox" parent="VBoxContainer/HSplitContainer/ValueContainer/BoolValue"]
+[node name="CheckBox" type="CheckBox" parent="VBoxContainer/HSplitContainer/ValueContainer/BoolValue" unique_id=295917329]
 layout_mode = 2
 text = "Enabled?"
 
-[node name="Button" type="Button" parent="VBoxContainer"]
+[node name="Button" type="Button" parent="VBoxContainer" unique_id=827990077]
 layout_mode = 2
 text = "Convert"
 
