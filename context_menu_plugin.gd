@@ -49,10 +49,10 @@ func _popup_menu(paths: PackedStringArray) -> void:
 	var icon: Texture2D = EditorInterface.get_editor_theme().get_icon(&"New",&"EditorIcons")
 	add_context_menu_item("Convert %s to RubiChart" % [ChartType.keys()[_chart_type]], _make_chart, icon)
 	match _chart_type:
-		ChartType.FUNKIN, ChartType.CODENAME:
+		ChartType.FUNKIN, ChartType.CODENAME, ChartType.VSLICE:
 			_chart_parse = chart_parse
 			var key_icon: Texture2D = EditorInterface.get_editor_theme().get_icon(&"KeyNext",&"EditorIcons")
-			add_context_menu_item("Add camera changes to selected AnimationPlayer", _select_position_setter, key_icon)
+			add_context_menu_item("Add Camera Changes to selected AnimationPlayer", _select_position_setter, key_icon)
 
 func _make_chart(args: Array) -> void:
 	var _args: Array[String] = []
@@ -129,6 +129,18 @@ func _convert_camera_changes(animation: Animation, setter_path: NodePath) -> voi
 					# temporarily hardcode to Opponent and Player.
 					var key_value: StringName = &"Opponent" if event.params[0] == 0 else &"Player"
 					animation.track_insert_key(track_idx, event.time / 1000, key_value)
+		
+		ChartType.VSLICE:
+			for event: Dictionary in _chart_parse.events:
+				if event.e.to_lower() == "focuscamera":
+					# temporarily hardcode to Opponent and Player
+					var characters: PackedStringArray = [&"Player", &"Opponent", &"Speaker"]
+					var char: int = event["v"]["char"]
+					if char >= characters.size():
+						continue
+					
+					var key_value: StringName = characters[char]
+					animation.track_insert_key(track_idx, event.t / 1000, key_value)
 
 func warn_no_selection() -> void:
 	var warning_window: AcceptDialog = AcceptDialog.new()
