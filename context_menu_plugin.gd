@@ -141,6 +141,50 @@ func _convert_camera_changes(animation: Animation, setter_path: NodePath) -> voi
 					
 					var key_value: StringName = characters[char]
 					animation.track_insert_key(track_idx, event.t / 1000, key_value)
+		
+		ChartType.FUNKIN:
+			var characters: PackedStringArray = [&"Player", &"Opponent", &"Speaker"]
+			var last_change: StringName
+			
+			var time_changes: Array[RubiconTimeChange]
+			var first_tc : RubiconTimeChange = RubiconTimeChange.new()
+			first_tc.bpm = _chart_parse.song.bpm
+			first_tc.measure = 0
+			first_tc.time_signature_numerator = 4
+			first_tc.time_signature_denominator = 4
+			time_changes.append(first_tc)
+			
+			var sections : Array = _chart_parse.song.notes
+			for measure in sections.size():
+				var section : Dictionary = sections[measure]
+				if not section.has("changebpm") or not section["changebpm"]:
+					continue
+				
+				var time_change : RubiconTimeChange = RubiconTimeChange.new()
+				time_change.measure = measure
+				time_change.bpm = section["bpm"]
+				time_change.time_signature_denominator = section["lengthinsteps"] / 4
+				time_change.time_signature_numerator = 4
+				
+				time_changes.append(time_change)
+			
+			RubiconTimeChange.update(time_changes)
+			
+			for measure in sections.size():
+				var section : Dictionary = sections[measure]
+				var is_player_section: bool = section.musthitsection
+				var change: StringName = characters[0] if is_player_section else characters[1]
+				
+				if section.has("gfsection"):
+					change = characters[2]
+				
+				if change == last_change:
+					continue
+				last_change = change
+				
+				var key_value: StringName = change
+				var track_time: float = RubiconTimeChange.get_millisecond_at_measure(time_changes, measure) / 1000.0
+				animation.track_insert_key(track_idx, track_time, change)
 
 func warn_no_selection() -> void:
 	var warning_window: AcceptDialog = AcceptDialog.new()

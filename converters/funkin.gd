@@ -44,8 +44,8 @@ static func convert_chart(args: Array[String]) -> void:
 	
 	RubiconTimeChange.update(metadata.time_changes)
 	
-	var last_camera : int = 0
-	var panning_changes : Dictionary[float, String] # Actually implement later
+	#var last_camera : int = 0
+	#var panning_changes : Dictionary[float, String] # Actually implement later
 	for measure in sections.size():
 		var section : Dictionary = sections[measure]
 		var measure_bpm : float = metadata.time_changes.filter(func(x): return x.measure <= measure).front().bpm
@@ -56,18 +56,19 @@ static func convert_chart(args: Array[String]) -> void:
 		if is_speaker_section:
 			section_camera = 2
 		
-		if last_camera != section_camera:
-			var camera_tag : String = ""
-			match section_camera:
-				0:
-					camera_tag = "Opponent"
-				1:
-					camera_tag = "Player"
-				2:
-					camera_tag = "Speaker"
-			
-			panning_changes[RubiconTimeChange.get_millisecond_at_measure(metadata.time_changes, measure) / 1000.0] = camera_tag
-			last_camera = section_camera
+		# now done in context_menu_plugin.gd
+		#if last_camera != section_camera:
+		#	var camera_tag : String = ""
+		#	match section_camera:
+		#		0:
+		#			camera_tag = "Opponent"
+		#		1:
+		#			camera_tag = "Player"
+		#		2:
+		#			camera_tag = "Speaker"
+		#	
+		#	panning_changes[RubiconTimeChange.get_millisecond_at_measure(metadata.time_changes, measure) / 1000.0] = camera_tag
+		#	last_camera = section_camera
 		
 		var notes : Array = section["sectionNotes"]
 		for n in notes.size():
